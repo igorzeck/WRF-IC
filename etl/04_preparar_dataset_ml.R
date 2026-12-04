@@ -30,7 +30,7 @@ option_list <- list(
   make_option(
     c("-o", "--output"),
     type = "character",
-    default = "datasets/processados/.unified_wrfout_metar_dataset.csv",
+    default = "datasets/processados/test_sbgl_june2026.csv",
     help = "Caminho do arquivo CSV de saída processado [padrão: %default]",
     metavar = "CAMINHO"
   )
