@@ -1,0 +1,16 @@
+Regime,Etapa,Tempo_s,Tempo_min,Tempo_h,Pct_Ciclo_24h,Disco_GB,Disco_MB,Nucleos_CPU,Core_Horas,Horizonte_Simulado_h,Tempo_por_Hora_Simulada_s,Observacao
+Pipeline_Diario_24h,01_extracao_dados_gfs,659.307,10.99,0.1831,5.9791,9.76984,9769.84,1,0.18,24,27.47,Download GRIB2 GFS 0.25 (f000-f024); limpo apos ciclo
+Pipeline_Diario_24h,02_conversao_gfs_csv,0.001,0,0,0,0,0,1,0,24,0,Extracao pontual SBGL via wgrib2
+Pipeline_Diario_24h,03_geogrid,0,0,0,0,0,0,1,0,24,0,Pre-computado uma unica vez (geogrid_rodou=true)
+Pipeline_Diario_24h,04_ungrib,167.913,2.8,0.0466,1.5228,14.72722,14727.219,1,0.05,24,7,Descompactacao GRIB2 para formato intermediario WPS
+Pipeline_Diario_24h,05_metgrid,342.056,5.7,0.095,3.102,0.20699,206.987,1,0.1,24,14.25,Interpolacao horizontal para grades d01-d04
+Pipeline_Diario_24h,06_real,10.843,0.18,0.003,0.0983,0.06439,64.389,6,0.02,24,0.45,Condicoes iniciais e de contorno WRF (wrfinput/wrfbdy)
+Pipeline_Diario_24h,07_wrf_exe,9837.343,163.96,2.7326,89.2122,1.05202,1052.025,6,16.4,24,409.89,"Integracao fisica WRF-ARW 4 dominios (70 niveis, 6 nucleos)"
+Pipeline_Diario_24h,08_wrfout_para_csv,9.436,0.16,0.0026,0.0856,1e-5,0.01,1,0,24,0.39,Extracao SBGL d04 (1 km) em CSV compacto (~10 KB/dia)
+Pipeline_Diario_24h,09_Total_Ciclo_Diario_24h,11026.899,183.78,3.063,100,1e-5,0.01,6,18.38,24,459.45,Pico transitorio 25.82 GB antes da limpeza automatica; persistido 10.0 KB (CSV d04)
+Pipeline_Diario_30d,Serie_Completa_Junho_2026_30_ciclos,330806.983,5513.45,91.8908,NA,2.7e-4,0.269,6,551.34,720,459.45,Estimativa: 30 ciclos x tempo do ciclo registrado em etapas.yaml -> CSV consolidado de 0.269 MB (750 linhas horarias apos merge)
+Monolitico_Parcial_144h,01_WPS_e_PrePost_144h,3625.6,60.43,1.0071,NA,NA,NA,6,6.04,144,25.18,Diferenca entre tempo total (17h49m10s) e wrf.exe (Tabela 6 Parcial); 6 nucleos (confirmado pelo autor)
+Monolitico_Parcial_144h,02_wrf_exe_144h,60524.4,1008.74,16.8123,NA,NA,NA,6,100.87,144,420.31,"Integracao monolitica continua de 144h (16h48m44,4s); 6 nucleos (confirmado pelo autor)"
+Monolitico_Parcial_144h,03_Total_Monolitico_144h,64150,1069.17,17.8194,NA,70.5,70500,6,106.92,144,445.49,Uso de disco ~70-71 GB sem limpeza incremental de intermediarios
+ML_MOS_Pos_Processamento,ML_MOS_Ridge_Treino_OOS,0.122,0,0,NA,8.5e-4,0.85,1,0,715,0,Latencia inferencia: 0.26 ms/100 pts (< 0.01% do ciclo WRF)
+ML_MOS_Pos_Processamento,ML_MOS_LightGBM_Treino_OOS,0.561,0.01,2e-4,NA,8.5e-4,0.85,7,0,715,0,Latencia inferencia: 0.63 ms/100 pts (< 0.01% do ciclo WRF)

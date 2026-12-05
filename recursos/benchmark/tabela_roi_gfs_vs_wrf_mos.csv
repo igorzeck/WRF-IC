@@ -1,0 +1,21 @@
+Secao,Alvo_ou_Variavel,Modelo,Resolucao_Espacial,Resolucao_Temporal,N,RMSE,MAE,Bias,R2,Pearson_r,Red_Abs_Bias_vs_GFS_Bruto_pct,Red_MAE_vs_GFS_Bruto_pct,Red_RMSE_vs_GFS_Bruto_pct,Red_Abs_Bias_vs_GFS_10k_pct,Red_MAE_vs_GFS_10k_pct,Red_RMSE_vs_GFS_10k_pct,TP,FP,FN,TN,POD,FAR,F1_Score,CSI,HSS
+Visibilidade_OOS,metar_vis_m (3h alinhado),GFS_Raw_Vis_Bruto,27 km,3h,239,15296.53,14920.27,14917.19,-30.4899,0.3401,0,0,0,-775.33,-773.93,-382.42,0,0,29,210,0,0,0,0,0
+Visibilidade_OOS,metar_vis_m (3h alinhado),GFS_Raw_Vis_Teto_10km,27 km,3h,239,3170.79,1707.27,1704.18,-0.3531,0.2001,88.58,88.56,79.27,0,0,0,0,0,29,210,0,0,0,0,0
+Visibilidade_OOS,metar_vis_m (3h alinhado),WRF_MOS_Ridge,1 km (d04),1h (amostra 3h),239,2857.71,2601.88,-1393.76,-0.0991,0.4032,90.66,82.56,81.32,18.22,-52.4,9.87,0,0,29,210,0,0,0,0,0
+Visibilidade_OOS,metar_vis_m (3h alinhado),WRF_MOS_LightGBM,1 km (d04),1h (amostra 3h),239,2979.65,2678.79,-1263.76,-0.1949,0.2062,91.53,82.05,80.52,25.84,-56.9,6.03,0,0,29,210,0,0,0,0,0
+Visibilidade_OOS,metar_vis_m (1h completo),WRF_MOS_Ridge_1h,1 km (d04),1h,715,2789.09,2514.22,-1437.16,-0.1325,0.4102,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Visibilidade_OOS,metar_vis_m (1h completo),WRF_MOS_LightGBM_1h,1 km (d04),1h,715,2943.39,2640.95,-1329.85,-0.2612,0.1775,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Classificacao_Nevoeiro_OOS,is_fog_operational <= 3000m (3h),WRF_MOS_LogRidge_Default_0.50,1 km (d04),1h (amostra 3h),239,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,1,6,28,204,0.0345,0.8571,0.0556,0.0286,0.0088
+Classificacao_Nevoeiro_OOS,"is_fog_operational <= 3000m (3h, th=0.06)",WRF_MOS_LogRidge_CV_Tuned,1 km (d04),1h (amostra 3h),239,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,29,184,0,26,1,0.8638,0.2397,0.1362,0.0332
+Classificacao_Nevoeiro_OOS,is_fog_operational <= 3000m (3h),WRF_MOS_LightGBM_Cls_Default_0.50,1 km (d04),1h (amostra 3h),239,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,0,2,29,208,0,1,0,0,-0.0159
+Classificacao_Nevoeiro_OOS,"is_fog_operational <= 3000m (3h, th=0.05)",WRF_MOS_LightGBM_Cls_CV_Tuned,1 km (d04),1h (amostra 3h),239,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,19,86,10,124,0.6552,0.819,0.2836,0.1652,0.1154
+Superficie_Downscaling,temp_ar (C),GFS_0p25,27 km,3h,239,1.56,1.24,-0.86,0.7021,0.9166,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,temp_ar (C),WRF_d04,1 km (d04),1h (amostra 3h),239,1.33,1.03,0.48,0.7853,0.9242,44.5,16.53,15.12,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,temp_orvalho (C),GFS_0p25,27 km,3h,239,2.01,1.62,-1.48,-0.2727,0.7959,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,temp_orvalho (C),WRF_d04,1 km (d04),1h (amostra 3h),239,2.17,1.66,-1.55,-0.4776,0.7404,-5.22,-2.44,-7.74,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,umidade_relativa (0-1),GFS_0p25,27 km,3h,239,0.09,0.07,-0.03,0.4528,0.8179,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,umidade_relativa (0-1),WRF_d04,1 km (d04),1h (amostra 3h),239,0.11,0.08,-0.06,0.2443,0.8069,-143.25,-14.38,-17.55,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,pressao_mslp (hPa),GFS_0p25,27 km,3h,239,0.92,0.76,0.68,0.9461,0.9884,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,pressao_mslp (hPa),WRF_d04,1 km (d04),1h (amostra 3h),239,0.84,0.67,0.46,0.9555,0.9851,32.19,11.18,9.13,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,vel_vento (m/s),GFS_0p25,27 km,3h,239,1.49,1.13,-0.96,-0.3224,0.4749,0,0,0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+Superficie_Downscaling,vel_vento (m/s),WRF_d04,1 km (d04),1h (amostra 3h),239,1.19,0.91,-0.44,0.1574,0.6091,54.16,19.89,20.18,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
