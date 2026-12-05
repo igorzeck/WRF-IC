@@ -231,12 +231,13 @@ resultados <- resultados %>%
   ungroup() %>%
   arrange(N_horas, match(Algoritmo, modelos))
 
+# 7. Análise ----
 caminho_csv <- file.path(dir_saida_csv, "tabela_learning_curve.csv")
 write_csv(resultados, caminho_csv)
 message(sprintf("\nTabela de curva de aprendizado salva em: %s", caminho_csv))
 print(as.data.frame(resultados))
 
-# 7. Geração do Gráfico Diagnóstico (Curva de Aprendizado OOS) ----
+## 7.1. Geração do Gráfico Diagnóstico (Curva de Aprendizado OOS) ----
 caminho_png <- file.path(dir_saida_graf, "curva_aprendizado_oos.png")
 png(filename = caminho_png, width = 1200, height = 560, res = 120)
 par(mfrow = c(1, 2), mar = c(4.5, 4.5, 3.2, 1.5))
