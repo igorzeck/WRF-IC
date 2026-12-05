@@ -23,12 +23,10 @@ set.seed(42)
 caminho_treino <- "datasets/processados/train_cv_wrf_metar_historical.csv"
 caminho_teste  <- "datasets/processados/test_sbgl_june2026.csv"
 dir_saida_csv  <- "recursos/benchmark"
-dir_saida_graf  <- "recursos/graficos"
 
-for (d in c(dir_saida_csv, dir_saida_graf)) {
-  if (!dir.exists(d)) {
-    dir.create(d, recursive = TRUE, showWarnings = FALSE)
-  }
+# NOTE: a figura da curva de aprendizado é gerada por experimentos/05_gerar_graficos_artigo.R
+if (!dir.exists(dir_saida_csv)) {
+  dir.create(dir_saida_csv, recursive = TRUE, showWarnings = FALSE)
 }
 
 if (!file.exists(caminho_treino)) {
@@ -236,72 +234,3 @@ caminho_csv <- file.path(dir_saida_csv, "tabela_learning_curve.csv")
 write_csv(resultados, caminho_csv)
 message(sprintf("\nTabela de curva de aprendizado salva em: %s", caminho_csv))
 print(as.data.frame(resultados))
-
-## 7.1. Geração do Gráfico Diagnóstico (Curva de Aprendizado OOS) ----
-caminho_png <- file.path(dir_saida_graf, "curva_aprendizado_oos.png")
-png(filename = caminho_png, width = 1200, height = 560, res = 120)
-par(mfrow = c(1, 2), mar = c(4.5, 4.5, 3.2, 1.5))
-
-cores <- c(
-  "Baseline_Ridge_OLS" = "#1f77b4",
-  "Random_Forest"      = "#2ca02c",
-  "XGBoost"            = "#ff7f0e",
-  "LightGBM"           = "#d62728"
-)
-pchs <- c(
-  "Baseline_Ridge_OLS" = 16,
-  "Random_Forest"      = 17,
-  "XGBoost"            = 15,
-  "LightGBM"           = 18
-)
-
-# Painel A: Test OOS RMSE vs N_horas
-ylim_rmse <- range(resultados$Test_OOS_RMSE, na.rm = TRUE)
-ylim_rmse <- c(ylim_rmse[1] * 0.95, ylim_rmse[2] * 1.05)
-
-plot(
-  NA, xlim = c(0, max(tamanhos_n) + 40), ylim = ylim_rmse,
-  xlab = "Tamanho da Janela de Treino (horas contíguas)",
-  ylab = "Teste Cego OOS RMSE (m)",
-  main = "Curva de Aprendizado OOS: RMSE (Junho/2026)",
-  xaxt = "n"
-)
-axis(1, at = tamanhos_n, labels = paste0(tamanhos_n, "h"), las = 2, cex.axis = 0.85)
-grid(col = "gray85", lty = "dotted")
-abline(v = 144, col = "gray40", lty = 2, lwd = 1.5)
-text(144, ylim_rmse[2], labels = " 144h", adj = c(0, 1.2), cex = 0.8, col = "gray30")
-
-for (m in modelos) {
-  sub_df <- resultados %>% filter(Algoritmo == m) %>% arrange(N_horas)
-  lines(sub_df$N_horas, sub_df$Test_OOS_RMSE, type = "b",
-        col = cores[m], pch = pchs[m], lwd = 2, cex = 1.1)
-}
-legend("topright", legend = modelos, col = cores[modelos], pch = pchs[modelos],
-       lwd = 2, bty = "n", cex = 0.85)
-
-# Painel B: Test OOS Pearson r vs N_horas
-ylim_r <- range(c(0, resultados$Test_OOS_Pearson), na.rm = TRUE)
-ylim_r <- c(min(ylim_r[1] - 0.05, -0.1), max(ylim_r[2] + 0.08, 0.5))
-
-plot(
-  NA, xlim = c(0, max(tamanhos_n) + 40), ylim = ylim_r,
-  xlab = "Tamanho da Janela de Treino (horas contíguas)",
-  ylab = "Correlação de Pearson OOS (r)",
-  main = "Curva de Aprendizado OOS: Correlação (r)",
-  xaxt = "n"
-)
-axis(1, at = tamanhos_n, labels = paste0(tamanhos_n, "h"), las = 2, cex.axis = 0.85)
-grid(col = "gray85", lty = "dotted")
-abline(h = 0, col = "gray60", lty = 3)
-abline(v = 144, col = "gray40", lty = 2, lwd = 1.5)
-
-for (m in modelos) {
-  sub_df <- resultados %>% filter(Algoritmo == m) %>% arrange(N_horas)
-  lines(sub_df$N_horas, sub_df$Test_OOS_Pearson, type = "b",
-        col = cores[m], pch = pchs[m], lwd = 2, cex = 1.1)
-}
-legend("bottomright", legend = modelos, col = cores[modelos], pch = pchs[modelos],
-       lwd = 2, bty = "n", cex = 0.85)
-
-dev.off()
-message(sprintf("Gráfico salvo em: %s", caminho_png))
