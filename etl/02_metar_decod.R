@@ -215,3 +215,53 @@ for (arq in arqs) {
   write_csv(df, paste0("datasets/","metar_",localidade,"_2026",".csv"))
   print(paste(localidade, "feita!"))
 }
+
+## 13. Consolidação da série histórica SBGL (2011-2026) ----
+consolidar_metar_sbgl_2011_2026 <- function(
+  arq_hist = "datasets/metar/metar_SBGL_2011_2025_lmlt.csv",
+  arq_2025 = "datasets/metar/metar_SBGL_2025.csv",
+  arq_2026 = "datasets/metar/metar_SBGL_2026.csv",
+  arq_saida = "datasets/metar/metar_SBGL_2011_2026.csv"
+) {
+  colunas_padrao <- c(
+    "datetime", "vel_vento", "dir_vento", "temp_ar", "temp_orvalho",
+    "pressao", "vis", "clima", "categ_nuvem", "altura_nuvem"
+  )
+
+  padronizar_en <- function(df) {
+    df %>%
+      transmute(
+        datetime = lubridate::as_datetime(datetime, tz = "UTC"),
+        vel_vento = as.numeric(wind_speed),
+        dir_vento = as.numeric(wind_direction),
+        temp_ar = as.numeric(temperature),
+        temp_orvalho = as.numeric(dew_point),
+        pressao = as.numeric(pressure),
+        vis = as.numeric(visibility),
+        clima = as.character(weather_information),
+        categ_nuvem = as.character(categ_nuvem),
+        altura_nuvem = as.numeric(altura_nuvem)
+      )
+  }
+
+  df_hist <- read_csv(arq_hist, show_col_types = FALSE) %>%
+    mutate(datetime = lubridate::as_datetime(datetime, tz = "UTC")) %>%
+    filter(lubridate::year(datetime) <= 2024) %>%
+    select(all_of(colunas_padrao))
+
+  df_2025 <- read_csv(arq_2025, show_col_types = FALSE) %>%
+    padronizar_en() %>%
+    filter(lubridate::year(datetime) == 2025)
+
+  df_2026 <- read_csv(arq_2026, show_col_types = FALSE) %>%
+    padronizar_en() %>%
+    filter(lubridate::year(datetime) == 2026)
+
+  df_consolidado <- bind_rows(df_hist, df_2025, df_2026) %>%
+    arrange(datetime) %>%
+    distinct(datetime, .keep_all = TRUE)
+
+  write_csv(df_consolidado, arq_saida)
+  message(sprintf("Arquivo consolidado salvo em: %s (%d registros)", arq_saida, nrow(df_consolidado)))
+  invisible(df_consolidado)
+}
