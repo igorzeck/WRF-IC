@@ -1,0 +1,9 @@
+Conjunto,Modelo,RMSE,MAE,Bias,R2,Pearson_r
+Treino,Baseline_Ridge_OLS,1800.8,1306.34,-81.19,0.4324,0.6832
+Teste_Junho,Baseline_Ridge_OLS,2438.36,1808.27,441.85,0.3103,0.6052
+Treino_OOB,Random_Forest,1422.46,927.18,-28.2,0.6459,0.8154
+Teste_Junho,Random_Forest,2450.76,1790.16,350.6,0.3033,0.5635
+Treino,XGBoost,289.35,179.87,-8.12,0.9853,0.9939
+Teste_Junho,XGBoost,2511.16,1738.33,220.72,0.2685,0.5446
+Treino,LightGBM,216.95,127.74,-13.03,0.9918,0.9964
+Teste_Junho,LightGBM,2505.13,1751.81,289.64,0.272,0.5448
