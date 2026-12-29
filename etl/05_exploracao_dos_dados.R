@@ -125,7 +125,7 @@ grafico <- ggplot(df_agregado, aes(x = mes_nome, y = horas_nevoeiro, fill = esta
   ) +
   labs(
     x = "Mês",
-    y = sprintf("Total de Horas com Nevoeiro (< %dm)", limiar_vis_m)
+    y = sprintf("Observações METAR/SPECI com nevoeiro (< %dm)", limiar_vis_m)
   ) +
   theme_minimal(base_size = 12) +
   theme(

@@ -282,6 +282,7 @@ treinar_e_prever_prob <- function(modelo_nome, X_tr_raw, X_tr_std, y_tr, X_ev_ra
 # 7. Execução do Benchmark: CV + OOS (Limiar 0.50 e Limiar Otimizado na CV) ----
 modelos <- c("Baseline_Logistic_Ridge", "Random_Forest", "XGBoost", "LightGBM")
 tabela_final <- data.frame()
+tabela_probs <- data.frame()
 
 for (m in modelos) {
   message(sprintf("\n--- Avaliando %s ---", m))
@@ -338,6 +339,11 @@ for (m in modelos) {
   }
   t_inf_fim <- Sys.time()
 
+  tabela_probs <- rbind(tabela_probs, data.frame(
+    datetime_hora = df_teste$datetime_hora, Algoritmo = m,
+    y = y_teste, prob = prob_teste, Limiar_CV = th_cv_otimo
+  ))
+
   duracao_treino_seg <- as.numeric(difftime(t_fim, t_inicio, units = "secs"))
   latencia_total_ms  <- as.numeric(difftime(t_inf_fim, t_inf_ini, units = "secs")) * 1000
   latencia_100_ms    <- (latencia_total_ms / nrow(X_teste_mat)) * 100
@@ -391,6 +397,8 @@ for (m in modelos) {
 }
 
 # 8. Exportação dos Resultados ----
+write_csv(tabela_probs, file.path(dir_saida, "predicoes_classificacao_oos_jun2026.csv"))
+
 caminho_csv <- file.path(dir_saida, "tabela_benchmark_classificacao.csv")
 write_csv(tabela_final, caminho_csv)
 message(sprintf("\nTabela de benchmark de classificação salva em: %s", caminho_csv))
