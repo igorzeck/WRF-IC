@@ -1,0 +1,13 @@
+Recorte,Previsao,N,RMSE,MAE,Vies,Pearson_r,TP,FP,FN,TN,HSS
+horario_completo,constante_10km,715,3136.05,1722.1,1722.1,NA,0,0,72,643,0
+horario_completo,persistencia_24h,715,3192.5,2006.71,67.13,0.2559,15,57,57,586,0.1197
+horario_completo,persistencia_1h,715,1336.32,570.07,0,0.87,56,16,16,627,0.7529
+horario_completo,climatologia_horaria,715,2576.85,1716.68,610.67,0.2961,0,0,72,643,0
+comum_ao_gfs_3h,constante_10km,239,3240.3,1751.88,1751.88,NA,0,0,29,210,0
+comum_ao_gfs_3h,persistencia_24h,239,3340.62,2082.85,62.76,0.2461,8,21,21,189,0.1759
+comum_ao_gfs_3h,persistencia_1h,239,1250.89,488.28,49.79,0.8903,19,1,10,209,0.7508
+comum_ao_gfs_3h,climatologia_horaria,239,2699.69,1794.93,689.66,0.2909,0,0,29,210,0
+intrarregime,constante_10km,262,3754.78,2340.46,2340.46,NA,0,0,42,220,0
+intrarregime,persistencia_24h,262,3438.67,2330.53,167.94,0.3174,14,28,28,192,0.2061
+intrarregime,persistencia_1h,262,1356.21,654.96,0,0.8933,34,8,8,212,0.7732
+intrarregime,climatologia_horaria,262,3044.66,2074.72,1227.02,0.3211,0,0,42,220,0
